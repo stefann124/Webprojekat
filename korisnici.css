@@ -1,0 +1,41 @@
+.specijal-dugme{
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    
+    
+}
+
+.link-dugme{
+    text-decoration: none;
+    color:white;
+}
+
+.btn.btn-primary.tabla{
+    width: 100% !important;
+    
+}
+
+.prva-tabla{
+    margin-top:25px;
+}
+
+.presjek {
+    border-bottom-width: 0px !important;
+    border-bottom-color:rgb(255, 236, 158) !important;
+}
+
+.presjek-boja{
+    background-color:rgb(255, 236, 158) !important;
+    border-left: 0px !important;
+    border-right: 0px !important;
+}
+
+.table-striped>tbody>tr:nth-child(odd)>td, 
+.table-striped>tbody>tr:nth-child(odd)>th {
+   background-color: rgb(255, 251, 218);
+ }
+
+ .table-striped>tbody>tr:nth-child(even)>td, 
+.table-striped>tbody>tr:nth-child(even)>th {
+   background-color: rgb(255, 251, 218);
+ }
