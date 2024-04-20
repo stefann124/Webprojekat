@@ -1,0 +1,22 @@
+#veliki-tekst{
+    align-items: center !important;
+}
+
+h1{
+    color:black;
+    font-weight: bold !important;
+}
+
+th{
+    background-color: #FFBB70 !important;
+}
+
+#glavni-tekst{
+    font-size:larger;
+}
+
+h2{
+    background-color:blanchedalmond;
+    border-radius:50px;
+    color:brown;
+}
