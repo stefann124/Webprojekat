@@ -1,0 +1,40 @@
+html{
+    min-height: 100vh;
+}
+
+
+#bitno{
+    background-color: rgb(255, 236, 158);
+    min-height: 100vh;
+}
+
+
+#srednji{
+    margin-left:5px;
+}
+
+.d-flex{
+    margin-left:5px;
+}
+
+.kartice-mjesta{
+    height:100%;
+}
+
+#testiranje{
+    height:auto;
+    
+}
+
+#footer1{
+    padding:0px;
+}
+
+footer{
+    padding:0px !important;
+}
+
+#footer1 .row{
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+}
