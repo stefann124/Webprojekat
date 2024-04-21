@@ -5,6 +5,9 @@
 h1{
     color:black;
     font-weight: bold !important;
+    background-color: rgba(15, 196, 209,0.6);
+    border-radius:50px;
+    color:coral;
 }
 
 th{
@@ -19,4 +22,10 @@ h2{
     background-color:blanchedalmond;
     border-radius:50px;
     color:brown;
+}
+
+.treba_biti_srednji{
+    display:flex !important;
+    align-items:center !important;
+    justify-content: center;
 }
