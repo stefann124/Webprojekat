@@ -7,6 +7,20 @@ h1{
     font-weight: bold !important;
 }
 
+h1{
+    color:black;
+    font-weight: bold !important;
+    background-color: rgba(15, 196, 209,0.6);
+    border-radius:20px;
+    color:coral;
+}
+
+h2{
+    background-color:blanchedalmond;
+    border-radius:50px;
+    color:brown;
+}
+
 th{
     background-color: #FFBB70 !important;
 }
