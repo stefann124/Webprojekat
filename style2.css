@@ -42,3 +42,13 @@ footer{
 #specijalna{
     width: 100%;
 }
+
+.jebajga{
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.pgOpis{
+    min-height:168px;
+}
