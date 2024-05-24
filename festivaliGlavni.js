@@ -1,12 +1,21 @@
 document.addEventListener('DOMContentLoaded', (event) => {
     var firebaseUrl = 'https://your-firebase-project-default-rtdb.europe-west1.firebasedatabase.app/';
     
+    var titls = document.getElementsByTagName("title");
+    var titl = titls[0];
+    console.log(titl);
+    if(titl.innerHTML == "Početna"){
+        PokreniPoso();
+        updateOdabrani();
+    }
+
 
     
 
     var festivali;
     var festivaliSvi = [];
     var festivaliOznake = [];
+    var odabraniFestivalId = "-MNQftJa4rskH-dBqF9Z0"; // ovo je prvi
 
     function PokreniPoso() {
         var request = new XMLHttpRequest();
@@ -106,15 +115,31 @@ document.addEventListener('DOMContentLoaded', (event) => {
         cardTitl.innerText = trenutniFestival["naziv"];
         cardOpis.innerText = trenutniFestival["opis"];
         cardimg.src = trenutniFestival["slike"][0];
-        cardbtn.value = festivaliOznake[poRedu];
-        console.log("Uspjeh 1");
+        cardbtn.setAttribute("data-value", festivaliOznake[poRedu]);
+        console.log("OVO JE FESTIVAL OZNAKA:" + festivaliOznake[poRedu]);
+        
+        console.log(cardbtn);
 
 
 
      }
 
-     console.log("evo nesto")
-     PokreniPoso();
-    console.log("evo nesto")
+     //console.log("evo nesto")
+     //PokreniPoso();
+    //console.log("evo nesto")
+
+
+
+     function updateOdabrani(){
+        
+        var buttons = document.querySelectorAll(".pgOdrediOdabrani");
+        buttons.forEach(function(button){
+            button.addEventListener("click", function(){
+                odabraniFestivalId = button.getAttribute("data-value");
+                
+            })
+        })
+     }
+
 
 })
