@@ -165,6 +165,19 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var confirmer = document.getElementById("confirmer");
         confirmer.style.display = "none";
 
+
+
+
+        username.classList.remove("invalid");
+        password.classList.remove("invalid");
+        name.classList.remove("invalid");
+        surname.classList.remove("invalid");
+        email.classList.remove("invalid");
+        date.classList.remove("invalid");
+        adress.classList.remove("invalid");
+        phone.classList.remove("invalid");
+        profession.classList.remove("invalid");
+
         
 
      }
@@ -196,6 +209,19 @@ document.addEventListener('DOMContentLoaded', (event) => {
         checkNotEmpty(username);
         checkNotEmpty(password);
         checkNotEmpty(adress);
+
+
+            var display = true;
+            display = fieldCheck(name);
+            display = fieldCheck(surname);
+            display = fieldCheck(profession);
+            display = fieldCheck(email);
+            display = fieldCheck(phone);
+            display = fieldCheck(date);
+            display = fieldCheck(username);
+            display = fieldCheck(password);
+            display = fieldCheck(adress);
+
 
         var invalids = document.querySelectorAll(".invalid");
         console.log(invalids);
@@ -306,6 +332,13 @@ document.addEventListener('DOMContentLoaded', (event) => {
         }
      }
 
-     
+     function fieldCheck(field){
+        if (field.classList.contains("invalid")){
+            var varDisplay = false
+        }
+
+        return varDisplay;
+
+     }
 
 })

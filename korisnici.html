@@ -13,6 +13,7 @@
             <link rel="stylesheet" href="./korisnici.css">
             <link rel="stylesheet" href="./toHide.css">
             <Script src = "korisnici.js"></Script>
+            <Script src = "login.js"></Script>
 
 
     </head>
@@ -41,12 +42,12 @@
 
                                     <form class="d-flex">
                                         
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">log in</button>
+                                        <button type="button" class="btn btn-outline-primary login-dugme" data-bs-toggle="modal" data-bs-target="#loginModal" type="submit" value = "">log in</button>
                                     </form>
 
                                     <form class="d-flex">
                                         
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">register</button>
+                                      <button type="button" class="btn btn-outline-primary register-dugme" data-bs-toggle="modal" data-bs-target="#registerModal" type="submit" value = "">register</button>
                                     </form>
                                 </div>
                             </div>
@@ -96,7 +97,7 @@
                                       <td>Ul. Bore Stankovića 8, Subotica, Srbija</td>
                                       <td>+381631234567</td>
                                       <td>Putopisac</td>
-                                      <td class = "specijal-dugme"><button class="btn btn-primary tabla" type="submit">Izbrisi korisnika</button>
+                                      <td class = "specijal-dugme"><button class="btn btn-primary tabla brisanje-dugme" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi korisnika</button>
                                         </td>
                                     </tr>
           
@@ -176,6 +177,13 @@
               <!--OVO JE ZA POPUP KRAJ-->
             
 
+        </div>
+
+        <div id = "login-modul-mjesto">
+        </div>
+        <div id = "register-modul-mjesto">
+        </div>
+        <div id = "delete-modul-mjesto">
         </div>
 
         <div class = "container-fluid" id = "footer1">
@@ -265,6 +273,13 @@
 
         </div>
 
+<!-- Firebase App (the core Firebase SDK) -->
+<script src="https://www.gstatic.com/firebasejs/9.6.8/firebase-app.js"></script>
 
+<!-- Firebase Realtime Database -->
+<script src="https://www.gstatic.com/firebasejs/9.6.8/firebase-database.js"></script>
     </body>
+
+
+
 </html>
