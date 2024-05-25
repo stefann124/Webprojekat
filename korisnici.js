@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     
                     
     
-                     var korisnici = JSON.parse(request.responseText);
+                      korisnici = JSON.parse(request.responseText);
 
                      console.log(korisnici);
 
@@ -48,7 +48,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
                    
                         
-                    
+                     inicijalizujDugmad();
+                     dugmeConfirm();
 
                 } else {
                     alert('Error occurred. Cars could not be loaded.')
@@ -58,6 +59,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     
         request.open('GET', firebaseUrl + '/korisnici.json');
         request.send();
+        
         
 
 
@@ -99,6 +101,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
      }
 
      inicjalizujKorisnike();
+     //inicijalizujDugmad();
 
      function napraviTabelu(novaStvar,odakle,poRedu){
         var tds = novaStvar.getElementsByTagName("td");
@@ -115,7 +118,194 @@ document.addEventListener('DOMContentLoaded', (event) => {
         tds[6].innerText = korisnik["datumRodjenja"];
         tds[7].innerText = korisnik["adresa"];
         tds[8].innerText = korisnik["telefon"];
-        tds[8].innerText = korisnik["zanimanje"];
+        tds[9].innerText = korisnik["zanimanje"];
      }
+
+
+     function inicijalizujDugmad(){
+        var izmjeni = document.querySelectorAll(".k-zamjeni");
+        console.log("SVI IZMJENI: " + izmjeni);
+        console.log(izmjeni)
+        izmjeni.forEach(function(button) {
+            // Dodaj event listener za klik
+            button.addEventListener("click", function() {
+                // Ovde stavite kod koji želite da se izvrši prilikom klika
+                var modal1 = document.getElementById("Modal1");
+                console.log("DUGME KLIKNUTO");
+                dugmeInput(button.value);
+            });
+        });
+     }
+
+     function dugmeInput(korisnik_id){
+        var korisnik = korisnici[korisnik_id];
+        var modal1 = document.getElementById("Modal1");
+        console.log(modal1)
+
+        var username = document.getElementById("recipient-username");
+        var password = document.getElementById("recipient-password");
+        var name = document.getElementById("recipient-name");
+        var surname = document.getElementById("recipient-surname");
+        var email = document.getElementById("recipient-email");
+        var date = document.getElementById("recipient-date");
+        var adress = document.getElementById("recipient-adress");
+        var phone = document.getElementById("recipient-phone");
+        var profession = document.getElementById("recipient-profession");
+
+        username.value = korisnik["korisnickoIme"];
+        name.value = korisnik["ime"];
+        surname.value = korisnik["prezime"];
+        password.value = korisnik["lozinka"];
+        email.value = korisnik["email"];
+        date.value = korisnik["datumRodjenja"];
+        adress.value = korisnik["adresa"];
+        phone.value = korisnik["telefon"];
+        profession.value = korisnik["zanimanje"];
+
+        var confirmer = document.getElementById("confirmer");
+        confirmer.style.display = "none";
+
+        
+
+     }
+
+
+     function dugmeConfirm(){
+        var confirmer = document.getElementById("confirmer");
+        var popup = document.getElementsByClassName("korisnici-popup")[0];
+        var popup_confirm = document.getElementById("korisnici-popup-confirm");
+        popup_confirm.addEventListener("click", function(){
+        var username = document.getElementById("recipient-username");
+        var password = document.getElementById("recipient-password");
+        var name = document.getElementById("recipient-name");
+        var surname = document.getElementById("recipient-surname");
+        var email = document.getElementById("recipient-email");
+        var date = document.getElementById("recipient-date");
+        var adress = document.getElementById("recipient-adress");
+        var phone = document.getElementById("recipient-phone");
+        var profession = document.getElementById("recipient-profession");
+
+        confirmer.style.display = "none";
+
+        checkLetters(name); //OVDJE BI TREBAO I JEDINSTVENOST ZA SLEDECU KT
+        checkLetters(surname);
+        checkLetters(profession);
+        checkEmail(email);
+        checkNumbers(phone);
+        checkDate(date);
+        checkNotEmpty(username);
+        checkNotEmpty(password);
+        checkNotEmpty(adress);
+
+        var invalids = document.querySelectorAll(".invalid");
+        console.log(invalids);
+        if (invalids.length == 0){
+            confirmer.style.display = "inline";
+        }
+
+
+
+
+
+        })
+     }
+
+     function isOnlyNumbers(field){
+        input = field.value
+        const regex = /^\d+$/;
+        return regex.test(input);
+     }
+
+
+     function isOnlyLetters(field){
+        input = field.value
+        const regex = /^(?=.*[a-zA-ZčćžšđČĆŽŠĐ])[a-zA-ZčćžšđČĆŽŠĐ\s]+$/;
+        return regex.test(input);
+     }
+
+
+     function isEmail(field){
+        input = field.value
+        const regex = /.+@.+\..+/;
+        return regex.test(input);
+     }
+
+     function isNotEmpty(field){
+        input = field.value
+        const regex = /^.+$/;
+        return regex.test(input);
+     }
+
+     function isDate(field){
+        input = field.value
+        const regex = /^[0-9-]+$/;
+        return regex.test(input);
+     }
+
+
+     function checkNumbers(field){
+        if (isOnlyNumbers(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "Ovdje mogu da budu samo brojevi!");
+            field.value = "";
+        }
+
+     }
+
+     function checkLetters(field){
+        if (isOnlyLetters(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "Ovdje moraju biti slova!");
+            field.value = "";
+        }
+     }
+
+
+     function checkEmail(field){
+        if (isEmail(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "mora sadrzati mail, tjst @ i .x (npr .com)");
+            field.value = "";
+        }
+     }
+
+     function checkNotEmpty(field){
+        if (isNotEmpty(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "polje ne smije biti prazno!");
+            field.value = "";
+        }
+     }
+
+
+     function checkDate(field){
+        if (isDate(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "mora se sastojati samo od brojeva i '-'!");
+            field.value = "";
+        }
+     }
+
+     
 
 })

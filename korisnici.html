@@ -88,7 +88,7 @@
                                       <th scope="col">Adresa</th>
                                       <th scope="col">Broj telefona</th>
                                       <th scope="col">Zanimanje</th>
-                                      <td class = "specijal-dugme"><button class="btn btn-primary tabla" data-bs-toggle="modal" data-bs-target="#Modal1" type="submit" value = "">Izmena informacija</button></td>
+                                      <td class = "specijal-dugme"><button class="btn btn-primary tabla k-zamjeni" data-bs-toggle="modal" data-bs-target="#Modal1" type="submit" value = "">Izmena informacija</button></td>
                                       
                                     </tr>
                                     <tr>
@@ -127,14 +127,14 @@
                       <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
                       
                     </div>
-                    <div class="modal-body">
+                    <div class="modal-body korisnici-popup">
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Korisnicko ime:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-username">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Lozinka:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-password">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Ime:</label>
@@ -142,32 +142,33 @@
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Prezime:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-surname">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">E-mail adresa:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-email">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Datum-rodjenja:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-date">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Adresa:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-adress">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Broj telefona:</label>
-                            <input type="text" class="form-control" id="recipient-name">
+                            <input type="text" class="form-control" id="recipient-phone">
                             </div>
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">Zanimanje:</label>
-                            <input type="text" class="form-control" id="recipient-name" value = "">
+                            <input type="text" class="form-control" id="recipient-profession" value = "">
                             </div>
                     </div>
                     <div class="modal-footer">
+                      <div style = "color:green;" id = "confirmer"> promjene sacuvane!</div>
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                      <button type="button" class="btn btn-primary">Save changes</button>
+                      <button type="button" id = "korisnici-popup-confirm" class="btn btn-primary">Save changes</button>
                     </div>
                   </div>
                 </div>

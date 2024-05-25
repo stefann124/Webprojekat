@@ -11,11 +11,14 @@
             <script src="./bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
             <link rel="stylesheet" href="./organizatori.css">
 
+            <link rel="stylesheet" href="./toHide.css">
+            <script src = "./organizatoriGlavni.js"></script>
+
 
     </head>
 
     <body id = "bitno">
-        <div class = "container">
+        <div class = "container Organizatori-mjesto">
             <div class="row">
                 <div class="col-md-12">
                     <header>
@@ -52,15 +55,38 @@
                 </div>
             </div>
 
+
+          <div class = "Hidden">
+            <div class = "row Ored">
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-12  o-k-kartica">
+              <div class="card my-3"  style="width: 26rem; background-color: #FFFBDA;">
+                  
+                  <div class="card-body">
+                      <h5 class="card-title o-k-titl">Jadranski festival igre</h5>
+                      <p class="card-text o-k-opis" style = "min-height:170px;">Najljepši plesni pokreti i vrhunska muzika obilježiće jun i početak jula u Budvi, 
+                          različiti umjetnički žanrovi poput baleta, koncerta, umjetničke izložbe, 
+                          biće sastavni dio programa drugog Jadranskog festivala igre. "Ples, to znači prepuna čaša snage i volje za život".
+                          Jovan Dučić - "Jutra sa Leutara" 
+                      </p>
+                      <p class="card-text"><small class="text-muted">Grad, Drzava</small></p>
+                      <button type="button" class="btn btn-outline-primary izmjeni-festival" data-bs-toggle="modal" data-bs-target="#Modal-F">Izmjeni informacije o organizatoru</button>
+                      <a href="./Festival1.html" class="btn btn-primary o-k-kartica-izbrisi" data-value = "">Izbrisi</a>
+                  </div>
+              </div>
+          </div>
+          </div>
+
             
-            <div class = "row">
-                <div class = "col-xl-12">
+            <div class = "row Hidden">
+                <div class = "col-xl-12 Ostvar">
 
                     <div class="card mb-3 mt-3" style = "background-color: #FFFBDA;">
-                        <img src="./budva.png" class="card-img-top" alt="...">
+                        <img src="./budva.png" class="card-img-top t-logo" alt="...">
                         <div class="card-body">
                         
-                        <p class="card-text" style = "font-size:1.4rem;">Budva – drevni gradic uz samu obalu mora, skriva bogatu istorijsku proslost. Daleka proslost seze u V vijek p.n.e . Prema brojnim legendama Budva je najprije bila grad Ilira. Njeni prvi stanovnici bijahu kralj istorijski poznate Tebe – Kadmo i kraljica Harmonija.<br>
+                        <p class="card-text g-opis" style = "font-size:1.4rem;">Budva – drevni gradic uz samu obalu mora, skriva bogatu istorijsku proslost. Daleka proslost seze u V vijek p.n.e . Prema brojnim legendama Budva je najprije bila grad Ilira. Njeni prvi stanovnici bijahu kralj istorijski poznate Tebe – Kadmo i kraljica Harmonija.<br>
 
                           Vec u II vijeku prije n.e. , Budva pada pod rimsku vlast. Na njenim prostorima tada je veoma bila razvijena trgovina. Stanovnistvo se bavilo i uzgajanjem vinove loze i masline.
                           
@@ -84,7 +110,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">Opština Budva</td>
+                                            <td class = "text-center t-naziv">Opština Budva</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -101,7 +127,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">Trg Sunca 3, 85310 Budva</td>
+                                            <td class = "text-center t-adresa">Trg Sunca 3, 85310 Budva</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -118,7 +144,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">2007</td>
+                                            <td class = "text-center t-godina-osnivanja">2007</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -136,7 +162,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">+382 33 451 000</td>
+                                            <td class = "text-center t-broj-telefona">+382 33 451 000</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -153,7 +179,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">Jadranski festival igre, Dan širuna, Karneval</td>
+                                            <td class = "text-center">Prisutni</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -170,7 +196,7 @@
                                         </thead>
                                         <tbody>
                                           <tr>
-                                            <td class = "text-center">info@budva.me</td>
+                                            <td class = "text-center t-email">info@budva.me</td>
                                           </tr>
                                         </tbody>
                                       </table>
@@ -178,19 +204,21 @@
                             </div>
                         </div>
                         <div class = "text-center">
-                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#Organizator-1">Izmjeni informacije o organizatoru</button>
-                        <a href = "./organizator1.html" style = "text-decoration: none;"><button type="button" class="btn btn-outline-primary">Detaljnije o organizatoru</button> </a>
+                        <button type="button" class="btn btn-outline-primary izmjeni-organizatora" data-bs-toggle="modal" data-bs-target="#Organizator-1">Izmjeni informacije o organizatoru</button>
+                        <a href = "./organizator1.html" style = "text-decoration: none;"><button type="button" class="btn btn-outline-primary og-odabrani" value = "">Detaljnije o organizatoru</button> </a>
                         <button type="button" class="btn btn-outline-primary">Izbrisi organizatora</button>
                         
                         </div>
-                        
+                        <div class = "row o-k-mjesto">
+
+                        </div>
                         </div>
                     </div>
                 </div>
             </div>
 
 
-            <div class = "row">
+            <div class = "row Hidden">
                 <div class = "col-xl-12">
 
                     <div class="card mb-3 mt-3" style = "background-color: #FFFBDA;">
@@ -325,7 +353,11 @@
                         <div class = "text-center">
                           <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#Organizator-1">Izmjeni informacije o organizatoru</button>
                           <a href = "./organizator1.html" style = "text-decoration: none;"><button type="button" class="btn btn-outline-primary">Detaljnije o organizatoru</button> </a>
-                          <button type="button" class="btn btn-outline-primary">Izbrisi organizatora</button>
+                          <button type="button" class="btn btn-outline-primary deleteButton">Izbrisi organizatora</button>
+                        </div>
+
+                        <div class="row o-k-mjesto">
+
                         </div>
                         
                         </div>
@@ -336,7 +368,7 @@
 
 
 
-            <div class = "row">
+            <div class = "row Hidden">
                 <div class = "col-xl-12">
 
                     <div class="card mb-3 mt-3" style = "background-color: #FFFBDA;">
@@ -494,134 +526,95 @@
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">Adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <input type="text" class="form-control" id="recipient-adress">
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">Godina osnivanja</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <input type="text" class="form-control" id="recipient-date">
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">Broj telefona</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <input type="text" class="form-control" id="recipient-phone">
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">Email adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <input type="text" class="form-control" id="recipient-email">
                         </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Festivali</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
+                        <div class="form-group">
+                          <label for="recipient-name" class="col-form-label">Logo</label>
+                          <input type="text" class="form-control" id="recipient-logo">
+                          </div>
                         <p>
                         <button type="button" class="btn btn-outline-primary mt-3">Promijeni logo</button>
                         </p>
                     
                 </div>
                 <div class="modal-footer">
+                  <div style = "color:green;" id = "confirmer"> promjene sacuvane!</div>
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-primary">Save changes</button>
+                  <button type="button" class="btn btn-primary" id = "organizatori-popup-confirm">Save changes</button>
                 </div>
               </div>
             </div>
           </div>
           <!--OVO JE ZA POPUP KRAJ-->
 
-           <!--OVO JE ZA POPUP-->
-        <div class="modal fade" id="Organizator-2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+
+
+          <!--OVO JE ZA POPUP FESTIVALI-->
+          <div class="modal fade" id="Modal-F" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
               <div class="modal-content">
                 <div class="modal-header">
-                  <h5 class="modal-title" id="exampleModalLabel">Prozor za izmjenu podataka</h5>
+                  <h5 class="modal-title" id="exampleModalLabel">Izmjena informacija festivala</h5>
                   
                 </div>
-                <div class="modal-body">
+                <div class="modal-body festivali-popup">
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Naziv</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">Naziv:</label>
+                        <input type="text" class="form-control" id="recipient-name-card">
                         </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">maxOsoba:</label>
+                        <input type="text" class="form-control" id="recipient-people">
                         </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Godina osnivanja</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">cena:</label>
+                        <input type="text" class="form-control" id="recipient-price">
                         </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Broj telefona</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">prevoz:</label>
+                        <input type="text" class="form-control" id="recipient-transfer">
                         </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Email adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">tip:</label>
+                        <input type="text" class="form-control" id="recipient-type">
                         </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Festivali</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="recipient-name" class="col-form-label">opis:</label>
+                        <input type="text" class="form-control" id="recipient-description">
                         </div>
-                        <p>
-                        <button type="button" class="btn btn-outline-primary mt-3">Promijeni logo</button>
-                        </p>
-                    
+                    <div class="form-group">
+                        <label for="recipient-name" class="col-form-label">slike:</label>
+                        <input type="text" class="form-control" id="recipient-pictures">
+                        </div>
                 </div>
                 <div class="modal-footer">
+                  <div style = "color:green;" id = "confirmer-kartica"> promjene sacuvane!</div>
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-primary">Save changes</button>
+                  <button type="button" id = "korisnici-popup-confirm" class="btn btn-primary">Save changes</button>
                 </div>
               </div>
             </div>
           </div>
           <!--OVO JE ZA POPUP KRAJ-->
 
-           <!--OVO JE ZA POPUP-->
-        <div class="modal fade" id="Organizator-3" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="exampleModalLabel">Prozor za izmjenu podataka</h5>
-                  
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Naziv</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Godina osnivanja</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Broj telefona</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Email adresa</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                    <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Festivali</label>
-                        <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                        <p>
-                        <button type="button" class="btn btn-outline-primary mt-3">Promijeni logo</button>
-                        </p>
-                    
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-primary">Save changes</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!--OVO JE ZA POPUP KRAJ-->
+           
 
 
     <!--OVO JE POP SEKCIJA kraj ------------------------------------------------------>
+
 
         <div class = "container-fluid" id = "footer1">
             <div class="row">
@@ -711,5 +704,13 @@
         </div>
 
 
+        <div id="modalContainer"></div>
+
+    
+
+
     </body>
+
+    
+
 </html>

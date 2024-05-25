@@ -39,3 +39,7 @@
 .table-striped>tbody>tr:nth-child(even)>th {
    background-color: rgb(255, 251, 218);
  }
+
+ .invalid {
+    outline: 2px solid red !important;
+  }

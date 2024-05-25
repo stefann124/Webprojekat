@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     var detaljanOrganizator;
     var organizatoriSifre = [];
     var festivali;
+    var organizatori;
 
     function InicijalizujOrganizatore() {
         var request = new XMLHttpRequest();
@@ -18,7 +19,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     
     
                     var SVE = JSON.parse(request.responseText);
-                    var organizatori = SVE["organizatoriFestivala"];
+                    organizatori = SVE["organizatoriFestivala"];
                     festivali = SVE["festivali"];
                     globalniFestivali = festivali;
                     
@@ -40,6 +41,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 
                     // KRAJ
+
+                    updateOdabrani();
+                    inicijalizujDugmadOrganizatori();
+                    inicijalizujDugmadFestivali();
 
 
 
@@ -101,6 +106,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var t_logo = jednaStvar.getElementsByClassName("t-logo");
         var t_logo = t_logo[0];
         var button = jednaStvar.getElementsByClassName("og-odabrani")[0];
+        var buttonChange = jednaStvar.querySelectorAll(".izmjeni-organizatora")[0];
+
+        buttonChange.value = poRedu;
 
         objekat = odakle[poRedu];
         g_opis.innerText = "";
@@ -157,19 +165,297 @@ document.addEventListener('DOMContentLoaded', (event) => {
         })
      }
 
+
+     function festivalPoImenu(ime){
+        
+        for(var id in festivali){
+            var grupa_festivala = festivali[id];
+
+            for(var id_festivala in grupa_festivala){
+                var festival = grupa_festivala[id_festivala];
+                if(ime == festival["naziv"]){
+                    var festivalTrazen = festival;
+                    return festivalTrazen;
+                }
+            }
+
+        }
+     }
+
      function updateKarticuMini(jednaStvar,odakle,poRedu){
         var o_k_titl = jednaStvar.getElementsByClassName("o-k-titl")[0];
         var o_k_opis = jednaStvar.getElementsByClassName("o-k-opis")[0];
         var o_k_izmjena = jednaStvar.getElementsByClassName("o-k-kartica-informacije")[0];
 
+        var naziv = odakle[poRedu]["naziv"]; //na osnovu ovoga cu bmk
         o_k_titl.innerText = odakle[poRedu]["naziv"];
         o_k_opis.innerText = odakle[poRedu]["opis"];
         console.log("POZVANA MINI")
+
+        festival = festivalPoImenu(naziv);
+        console.log(festival);
+
+        var izmjeni_dugme = jednaStvar.getElementsByClassName("izmjeni-festival")[0];
+        izmjeni_dugme.value = naziv;
         
      }
 
 
+     
+
+
      InicijalizujOrganizatore();
+
+
+
+     function inicijalizujDugmadOrganizatori(){
+        var izmjeni = document.querySelectorAll(".izmjeni-organizatora");
+        console.log("SVI IZMJENI: " + izmjeni);
+        console.log(izmjeni)
+        izmjeni.forEach(function(button) {
+            // Dodaj event listener za klik
+            button.addEventListener("click", function() {
+                // Ovde stavite kod koji želite da se izvrši prilikom klika
+                var modal1 = document.getElementById("Organizator-1");
+                console.log("DUGME KLIKNUTO");
+                dugmeInput(button.value);
+            });
+        });
+     }
+
+     function dugmeInput(organizatorRed){
+        var organizatorObjekat = objektiOrganizatora[organizatorRed];
+
+        var name = document.getElementById("recipient-name");
+        var logo = document.getElementById("recipient-logo");
+        var email = document.getElementById("recipient-email");
+        var date = document.getElementById("recipient-date");
+        var adress = document.getElementById("recipient-adress");
+        var phone = document.getElementById("recipient-phone");
+        
+
+        name.value = organizatorObjekat["naziv"];
+        email.value = organizatorObjekat["email"];
+        date.value = organizatorObjekat["godinaOsnivanja"];
+        adress.value = organizatorObjekat["adresa"];
+        phone.value = organizatorObjekat["kontaktTelefon"];
+        logo.value = organizatorObjekat["logo"];
+        
+        var confirmer = document.getElementById("confirmer");
+        confirmer.style.display = "none";
+
+        dugmeConfirm();
+
+        
+
+     }
+
+
+
+     function dugmeConfirm(){
+        var confirmer = document.getElementById("confirmer");
+        var popup_confirm = document.getElementById("organizatori-popup-confirm");
+        popup_confirm.addEventListener("click", function(){
+            var name = document.getElementById("recipient-name");
+            var logo = document.getElementById("recipient-logo");
+            var email = document.getElementById("recipient-email");
+            var date = document.getElementById("recipient-date");
+            var adress = document.getElementById("recipient-adress");
+            var phone = document.getElementById("recipient-phone");
+
+        confirmer.style.display = "none";
+
+        checkLetters(name); //OVDJE BI TREBAO I JEDINSTVENOST ZA SLEDECU KT
+        checkEmail(email);
+        checkOrganizationPhone(phone);
+        checkDate(date);
+        checkNotEmpty(adress);
+        checkNotEmpty(logo);
+
+        var invalids = document.querySelectorAll(".invalid");
+        console.log(invalids);
+        if (invalids.length == 0){
+            confirmer.style.display = "inline";
+        }
+
+
+
+
+
+        })
+     }
+
+
+
+     function isOnlyNumbers(field){
+        input = field.value
+        const regex = /^\d+$/;
+        return regex.test(input);
+     }
+
+
+     function isOnlyLetters(field){
+        input = field.value
+        const regex = /^(?=.*[a-zA-ZčćžšđČĆŽŠĐ])[a-zA-ZčćžšđČĆŽŠĐ\s]+$/;
+        return regex.test(input);
+     }
+
+
+     function isEmail(field){
+        input = field.value
+        const regex = /.+@.+\..+/;
+        return regex.test(input);
+     }
+
+     function isNotEmpty(field){
+        input = field.value
+        const regex = /^.+$/;
+        return regex.test(input);
+     }
+
+     function isDate(field){
+        input = field.value
+        const regex = /^[0-9-]+$/;
+        return regex.test(input);
+     }
+
+
+     function isOrganizationPhone(field){
+        input = field.value
+        const regex = /^011\/\d{3,4}-\d{3}$/;
+        return regex.test(input);
+     }
+
+
+     function checkNumbers(field){
+        if (isOnlyNumbers(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "Ovdje mogu da budu samo brojevi!");
+            field.value = "";
+        }
+
+     }
+
+     function checkLetters(field){
+        if (isOnlyLetters(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "Ovdje moraju biti slova!");
+            field.value = "";
+        }
+     }
+
+
+     function checkEmail(field){
+        if (isEmail(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "mora sadrzati mail, tjst @ i .x (npr .com)");
+            field.value = "";
+        }
+     }
+
+     function checkNotEmpty(field){
+        if (isNotEmpty(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "polje ne smije biti prazno!");
+            field.value = "";
+        }
+     }
+
+
+     function checkDate(field){
+        if (isDate(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "mora se sastojati samo od brojeva i '-'!");
+            field.value = "";
+        }
+     }
+
+     function checkOrganizationPhone(field){
+        if (isOrganizationPhone(field)){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "mora biti format: xxx/xxxx-xxx");
+            field.value = "";
+        }
+     }
+
+
+
+
+
+
+
+
+
+
+
+// OVO JE ZA FESTIVALI ZA PROMJENU **********************************************************************************
+
+function inicijalizujDugmadFestivali(){
+    var izmjeni = document.querySelectorAll(".izmjeni-festival");
+    console.log("SVI IZMJENI: " + izmjeni);
+    console.log(izmjeni)
+    izmjeni.forEach(function(button) {
+        // Dodaj event listener za klik
+        button.addEventListener("click", function() {
+            // Ovde stavite kod koji želite da se izvrši prilikom klika
+            console.log("DUGME KLIKNUTO");
+            dugmeInputFestival(button.value);
+        });
+    });
+ }
+
+ function dugmeInputFestival(festival_naziv){
+    var festival = festivalPoImenu(festival_naziv);
+    console.log(festival["naziv"]);
+
+    
+    
+    var name = document.getElementById("recipient-name-card");
+    
+    var people = document.getElementById("recipient-people");
+    var price = document.getElementById("recipient-price");
+    var transfer = document.getElementById("recipient-transfer");
+    var type = document.getElementById("recipient-type");
+    var description = document.getElementById("recipient-description");
+    var slike = document.getElementById("recipient-pictures");
+
+    name.value = festival["naziv"];
+    people.value = festival["maxOsoba"];
+    price.value = festival["cena"];
+    type.value = festival["tip"];
+    description.value = festival["opis"];
+    transfer.value = festival["prevoz"];
+
+    var confirmer = document.getElementById("confirmer-kartica");
+    confirmer.style.display = "none";
+
+    
+
+ }
 
 
 
