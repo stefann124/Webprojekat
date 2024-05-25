@@ -12,6 +12,7 @@
             <link rel="stylesheet" href="./organizator1.css">
             <link rel="stylesheet" href="./toHide.css">
             <script src="./organizator1.js"></script>
+            <Script src = "login.js"></Script>
 
 
     </head>
@@ -40,13 +41,13 @@
 
                                     <form class="d-flex">
                                         
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">log in</button>
-                                    </form>
+                                      <button type="button" class="btn btn-outline-primary login-dugme" data-bs-toggle="modal" data-bs-target="#loginModal" type="submit" value = "">log in</button>
+                                  </form>
 
-                                    <form class="d-flex">
-                                        
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">register</button>
-                                    </form>
+                                  <form class="d-flex">
+                                      
+                                    <button type="button" class="btn btn-outline-primary register-dugme" data-bs-toggle="modal" data-bs-target="#registerModal" type="submit" value = "">register</button>
+                                  </form>
                                 </div>
                             </div>
                         </nav>
@@ -222,7 +223,7 @@
                     Jovan Dučić - "Jutra sa Leutara" 
                   </p>
                   <p class="card-text"><small class="text-muted">Budva, Montenegro</small></p>
-                  <a href="./Festival1.html" class="btn btn-primary o-j-kartica-vise-informacija">Više informacija</a>
+                  <button class="btn btn-primary o-j-kartica-vise-informacija" value = "">Više informacija </button>
               </div>
           </div>
           </div>
@@ -250,6 +251,12 @@
 
             
 
+    </div>
+    <div id = "login-modul-mjesto">
+    </div>
+    <div id = "register-modul-mjesto">
+    </div>
+    <div id = "delete-modul-mjesto">
     </div>
 
         <div class = "container-fluid" id = "footer1">
@@ -338,6 +345,84 @@
 
 
         </div>
+
+
+
+        <script type="module">
+
+
+          // Import the functions you need from the SDKs you need
+          import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-app.js";
+          // TODO: Add SDKs for Firebase products that you want to use
+          // https://firebase.google.com/docs/web/setup#available-libraries
+        
+          // Your web app's Firebase configuration
+          const firebaseConfig = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "your-firebase-project.firebaseapp.com",
+            databaseURL: "https://your-firebase-project-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "your-firebase-project",
+            storageBucket: "your-firebase-project.appspot.com",
+            messagingSenderId: "YOUR_FIREBASE_SENDER_ID",
+            appId: "YOUR_FIREBASE_APP_ID"
+          };
+        
+          // Initialize Firebase
+          const app = initializeApp(firebaseConfig);
+          import { getDatabase, ref, set, get, child, update, remove } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-database.js";
+
+
+          
+          const database = getDatabase(app);
+
+
+          document.addEventListener('DOMContentLoaded', (event) => {
+
+            function inicijalizujDugmadOrganizatori(){
+        var izmjeni = document.querySelectorAll(".o-j-kartica-vise-informacija");
+        console.log("****************************************************************************************");
+        console.log(izmjeni);
+        izmjeni.forEach(function(button) {
+            // Dodaj event listener za klik
+            console.log("ajajdaa")
+            button.addEventListener("click", function() {
+                var vrednost = button.getAttribute("value")
+                console.log(vrednost);
+
+
+                update(ref(database), {
+                  otvoren: vrednost
+                      });
+
+                      setTimeout(function() {
+                                window.location.href = "Festival1.html";
+                              }, 300);
+
+            });
+        });
+     }
+
+            setTimeout(inicijalizujDugmadOrganizatori,600);
+            
+          })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </script>
 
 
     </body>

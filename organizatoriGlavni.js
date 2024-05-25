@@ -1,5 +1,10 @@
+// Import the functions you need from the SDKs
+
+
+
 document.addEventListener('DOMContentLoaded', (event) => {
     var firebaseUrl = 'https://your-firebase-project-default-rtdb.europe-west1.firebasedatabase.app/';
+    
 
     var objektiOrganizatora = []
     var grupeFestivala = []
@@ -45,6 +50,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     updateOdabrani();
                     inicijalizujDugmadOrganizatori();
                     inicijalizujDugmadFestivali();
+                    
 
 
 
@@ -99,7 +105,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var t_naziv = t_naziv[0];
         var t_adresa = jednaStvar.getElementsByClassName("t-adresa");
         var t_adresa = t_adresa[0];
-        var t_broj_telefona = jednaStvar.getElementsByClassName("t-adresa");
+        var t_broj_telefona = jednaStvar.getElementsByClassName("t-broj-telefona");
         var t_broj_telefona = t_broj_telefona[0];
         var t_email = jednaStvar.getElementsByClassName("t-email");
         var t_email = t_email[0];
@@ -244,6 +250,25 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var confirmer = document.getElementById("confirmer");
         confirmer.style.display = "none";
 
+        
+
+        name.classList.remove("invalid");
+        email.classList.remove("invalid");
+        date.classList.remove("invalid");
+        adress.classList.remove("invalid");
+        phone.classList.remove("invalid");
+        logo.classList.remove("invalid");
+
+        
+
+
+
+        
+        
+
+
+
+
         dugmeConfirm();
 
         
@@ -272,9 +297,21 @@ document.addEventListener('DOMContentLoaded', (event) => {
         checkNotEmpty(adress);
         checkNotEmpty(logo);
 
-        var invalids = document.querySelectorAll(".invalid");
-        console.log(invalids);
-        if (invalids.length == 0){
+
+
+        var display = true;
+            console.log(display);
+        display = fieldCheck(name, display);
+        console.log(display);
+        display = fieldCheck(email, display);
+        display = fieldCheck(date, display);
+        display = fieldCheck(adress, display);
+        display = fieldCheck(phone, display);
+        display = fieldCheck(logo, display);
+        console.log("VREDNOST DISPLAY:" + display)
+
+        
+        if (display){
             confirmer.style.display = "inline";
         }
 
@@ -309,7 +346,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
      function isNotEmpty(field){
         input = field.value
-        const regex = /^.+$/;
+        //console.log(input);
+        const regex = /^\s*[^ \t\r\n][\s\S]*$/;
+        console.log(input);
+        console.log(regex.test(input))
         return regex.test(input);
      }
 
@@ -322,7 +362,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
      function isOrganizationPhone(field){
         input = field.value
-        const regex = /^011\/\d{3,4}-\d{3}$/;
+        const regex = /^\d+\/\d+-\d+$/;
         return regex.test(input);
      }
 
@@ -377,6 +417,20 @@ document.addEventListener('DOMContentLoaded', (event) => {
         }
      }
 
+     function picturesNotEmpty(field){
+        value = field.value;
+        if (value != ""){
+            field.classList.remove("invalid");
+            field.setAttribute("placeholder", "");
+        }
+        else{
+            field.classList.add("invalid");
+            field.setAttribute("placeholder", "polje ne smije biti prazno!");
+            field.value = "";
+        }
+        
+     }
+
 
      function checkDate(field){
         if (isDate(field)){
@@ -397,7 +451,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         }
         else{
             field.classList.add("invalid");
-            field.setAttribute("placeholder", "mora biti format: xxx/xxxx-xxx");
+            field.setAttribute("placeholder", "mora biti format: {broj}/{broj}-{broj}");
             field.value = "";
         }
      }
@@ -426,6 +480,9 @@ function inicijalizujDugmadFestivali(){
             dugmeInputFestival(button.value);
         });
     });
+
+    dugmeConfirmFestivals();
+
  }
 
  function dugmeInputFestival(festival_naziv){
@@ -449,16 +506,97 @@ function inicijalizujDugmadFestivali(){
     type.value = festival["tip"];
     description.value = festival["opis"];
     transfer.value = festival["prevoz"];
+    slike.value = picturesText(festival["slike"]);
+
+    name.classList.remove("invalid");
+    people.classList.remove("invalid");
+    price.classList.remove("invalid");
+    type.classList.remove("invalid");
+    description.classList.remove("invalid");
+    transfer.classList.remove("invalid");
+    slike.classList.remove("invalid");
 
     var confirmer = document.getElementById("confirmer-kartica");
     confirmer.style.display = "none";
 
     
 
+    
+
+    
+
+ }
+
+ function picturesText(pictures){
+    var picturesTextForm = "";
+    for(var slika in pictures){
+        picturesTextForm = picturesTextForm + pictures[slika] + "," + "\n"
+    }
+
+    return picturesTextForm;
+
  }
 
 
+ function dugmeConfirmFestivals(){
+    
+    var confirmer = document.getElementById("confirmer-kartica");
+    var popup_confirm = document.getElementById("popup-confirm-festival");
+    console.log("GOTOVO SRANJE EO GA" +  popup_confirm)
+    popup_confirm.addEventListener("click", function(){
+        console.log("uspjeh?")
+        var name = document.getElementById("recipient-name-card");
+        var people = document.getElementById("recipient-people");
+        var price = document.getElementById("recipient-price");
+        var transfer = document.getElementById("recipient-transfer");
+        var type = document.getElementById("recipient-type");
+        var description = document.getElementById("recipient-description");
+        var slike = document.getElementById("recipient-pictures");
+    
+
+    confirmer.style.display = "none";
+
+    checkLetters(name); //OVDJE BI TREBAO I JEDINSTVENOST ZA SLEDECU KT
+    checkNumbers(people);
+    checkLetters(type);
+    checkNotEmpty(description);
+    checkNumbers(price);
+    checkLetters(transfer);
+    console.log("prije provjere slike:")
+    console.log(slike.value);
+    picturesNotEmpty(slike);
 
 
+    var display = true;
+
+    display = fieldCheck(name,display);
+    display = fieldCheck(people,display);
+    display = fieldCheck(price,display);
+    display = fieldCheck(transfer,display);
+    display = fieldCheck(type,display);
+    display = fieldCheck(description,display);
+    display = fieldCheck(slike,display);
+
+   
+    if (display){
+        confirmer.style.display = "inline";
+    }
+
+
+
+
+
+    })
+ }
+function fieldCheck(field, display){
+        varDisplay = true;
+
+        if (field.classList.contains("invalid") || display == false){
+            var varDisplay = false;
+        }
+
+        return varDisplay;
+
+     }
 
 })

@@ -35,6 +35,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
                         objektiOrganizatora.push(objekat_organizatora);
                     }
 
+
+                    organizator_id = SVE["otvorenOrganizator"];
+
                     organizator_glavni_objekat = organizatori[organizator_id];
                     mjesto = document.getElementsByClassName("o-j-kartica-mjesta")[0];
                     ucitajOrganizatora(mjesto,organizator_glavni_objekat);
@@ -180,9 +183,31 @@ function ucitajOrganizatora(jednaStvar,objekat){
         o_k_opis.innerText = odakle[poRedu]["opis"];
         o_k_slika.src = odakle[poRedu]["slike"][0];
         console.log("POZVANA MINI")
+        var festival_id = festivalPoImenu(odakle[poRedu]["naziv"]);
+
+        var dugme = jednaStvar.getElementsByClassName("o-j-kartica-vise-informacija")[0];
+        dugme.value = festival_id;
         
      }
 
      InicijalizujOrganizatora();
+
+
+
+     function festivalPoImenu(ime){
+        
+        for(var id in festivali){
+            var grupa_festivala = festivali[id];
+
+            for(var id_festivala in grupa_festivala){
+                var festival = grupa_festivala[id_festivala];
+                if(ime == festival["naziv"]){
+                    var festivalTrazen = festival;
+                    return id_festivala;
+                }
+            }
+
+        }
+     }
 
 })

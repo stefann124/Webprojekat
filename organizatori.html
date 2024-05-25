@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html>
+
+
     <head>
+
+     
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatibile" content="ie-eadge">
@@ -10,9 +14,10 @@
             <script src="./bootstrap-5.3.3-dist/js/bootstrap.js"></script>
             <script src="./bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
             <link rel="stylesheet" href="./organizatori.css">
-
+            <script  src = "./organizatoriGlavni.js"></script>
             <link rel="stylesheet" href="./toHide.css">
-            <script src = "./organizatoriGlavni.js"></script>
+            
+            <Script src = "login.js"></Script>
 
 
     </head>
@@ -41,13 +46,13 @@
 
                                     <form class="d-flex">
                                         
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">log in</button>
-                                    </form>
+                                      <button type="button" class="btn btn-outline-primary login-dugme" data-bs-toggle="modal" data-bs-target="#loginModal" type="submit" value = "">log in</button>
+                                  </form>
 
-                                    <form class="d-flex">
-                                        
-                                        <button class="btn btn-outline-primary" class = "srednjibtn" type="submit">register</button>
-                                    </form>
+                                  <form class="d-flex">
+                                      
+                                    <button type="button" class="btn btn-outline-primary register-dugme" data-bs-toggle="modal" data-bs-target="#registerModal" type="submit" value = "">register</button>
+                                  </form>
                                 </div>
                             </div>
                         </nav>
@@ -72,7 +77,7 @@
                       </p>
                       <p class="card-text"><small class="text-muted">Grad, Drzava</small></p>
                       <button type="button" class="btn btn-outline-primary izmjeni-festival" data-bs-toggle="modal" data-bs-target="#Modal-F">Izmjeni informacije o organizatoru</button>
-                      <a href="./Festival1.html" class="btn btn-primary o-k-kartica-izbrisi" data-value = "">Izbrisi</a>
+                      <button class="btn btn-outline-primary tabla brisanje-dugme o-k-kartica-izbrisi" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi</button>
                   </div>
               </div>
           </div>
@@ -205,8 +210,8 @@
                         </div>
                         <div class = "text-center">
                         <button type="button" class="btn btn-outline-primary izmjeni-organizatora" data-bs-toggle="modal" data-bs-target="#Organizator-1">Izmjeni informacije o organizatoru</button>
-                        <a href = "./organizator1.html" style = "text-decoration: none;"><button type="button" class="btn btn-outline-primary og-odabrani" value = "">Detaljnije o organizatoru</button> </a>
-                        <button type="button" class="btn btn-outline-primary">Izbrisi organizatora</button>
+                        <button type="button" class="btn btn-outline-primary og-odabrani" value = "">Detaljnije o organizatoru</button> 
+                        <button class="btn btn-outline-primary tabla brisanje-dugme" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi organizatora</button>
                         
                         </div>
                         <div class = "row o-k-mjesto">
@@ -593,17 +598,17 @@
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">opis:</label>
-                        <input type="text" class="form-control" id="recipient-description">
+                        <textarea type="text" class="form-control" id="recipient-description" rows="4"> </textarea>
                         </div>
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">slike:</label>
-                        <input type="text" class="form-control" id="recipient-pictures">
+                        <textarea type="text" class="form-control" id="recipient-pictures" rows="5"> </textarea>
                         </div>
                 </div>
                 <div class="modal-footer">
                   <div style = "color:green;" id = "confirmer-kartica"> promjene sacuvane!</div>
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="button" id = "korisnici-popup-confirm" class="btn btn-primary">Save changes</button>
+                  <button type="button" id = "popup-confirm-festival" class="btn btn-primary">Save changes</button>
                 </div>
               </div>
             </div>
@@ -614,6 +619,13 @@
 
 
     <!--OVO JE POP SEKCIJA kraj ------------------------------------------------------>
+
+    <div id = "login-modul-mjesto">
+    </div>
+    <div id = "register-modul-mjesto">
+    </div>
+    <div id = "delete-modul-mjesto">
+    </div>
 
 
         <div class = "container-fluid" id = "footer1">
@@ -705,11 +717,87 @@
 
 
         <div id="modalContainer"></div>
+        
 
-    
+        <script type="module">
 
 
+          // Import the functions you need from the SDKs you need
+          import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-app.js";
+          // TODO: Add SDKs for Firebase products that you want to use
+          // https://firebase.google.com/docs/web/setup#available-libraries
+        
+          // Your web app's Firebase configuration
+          const firebaseConfig = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "your-firebase-project.firebaseapp.com",
+            databaseURL: "https://your-firebase-project-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "your-firebase-project",
+            storageBucket: "your-firebase-project.appspot.com",
+            messagingSenderId: "YOUR_FIREBASE_SENDER_ID",
+            appId: "YOUR_FIREBASE_APP_ID"
+          };
+        
+          // Initialize Firebase
+          const app = initializeApp(firebaseConfig);
+          import { getDatabase, ref, set, get, child, update, remove } from "https://www.gstatic.com/firebasejs/10.12.1/firebase-database.js";
+
+
+          
+          const database = getDatabase(app);
+
+
+          document.addEventListener('DOMContentLoaded', (event) => {
+
+            function inicijalizujDugmadOrganizatori(){
+        var izmjeni = document.querySelectorAll(".og-odabrani");
+        console.log("****************************************************************************************");
+        console.log(izmjeni);
+        izmjeni.forEach(function(button) {
+            // Dodaj event listener za klik
+            console.log("ajajdaa")
+            button.addEventListener("click", function() {
+                var vrednost = button.value;
+                console.log(vrednost);
+
+
+                update(ref(database), {
+                  otvorenOrganizator: vrednost
+                      });
+
+                      setTimeout(function() {
+                                window.location.href = "organizator1.html";
+                              }, 300);
+
+            });
+        });
+     }
+
+            setTimeout(inicijalizujDugmadOrganizatori,600);
+            update(ref(database), {
+                  otvorenOrganizator: 25
+                      });
+          })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+        </script>
     </body>
+
 
     
 

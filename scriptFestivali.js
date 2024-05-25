@@ -23,15 +23,7 @@ var t_drugaSlika = document.getElementById("druga-slika")
 
 
 
-function squared(num) {
-    return num * num;
-  }
 
-
-var carIds = [];
-var cars = {};
-
-// GET all
 function VratiPrvi() {
     var request = new XMLHttpRequest();
 
@@ -45,118 +37,47 @@ function VratiPrvi() {
                 
 
                 // Izvajanje svakog pojedinacnog automobila iteriranjem kroz atribute objekta
-                for (var id in festivali) {
-                    
-                    var jednaGrupa = id;
-                    
-                    objekat_grupe = festivali[id];
+               
 
-                    for(var id_festivala in objekat_grupe){
+                       
+                        var festival;
 
-                        console.log("PRIKAZ ELEMENATA JEDNOG FESTIVALA")
-                        var festival = objekat_grupe[id_festivala]
-                        console.log("EVO JOS U ONOJ STO TRAZI" + festival)
-                        console.log("VRATIJOOOO")
-                        console.log("VRATIJOOOO")
-                        promjeni(festival)
-                        return
 
-                        for(var element in festival){
-                            console.log(element + festival[element])
+                        
+                        festival_trazen_id = festivali["otvoren"];
 
+                        var festivali_svi = festivali["festivali"];
+
+                        for(var id in festivali_svi){
+                            var grupa = festivali_svi[id];
+
+                            for(var id_jednog in grupa){
+                                    if(id_jednog == festival_trazen_id){
+                                        festival = grupa[id_jednog];
+                                    }
+                            }
                         }
 
 
-                    }
+
+
+                        promjeni(festival)
                         
+                        return
 
 
 
-
-                    
-                    
-
-                    
-                }
+                   
             } else {
                 alert('Error occurred. Cars could not be loaded.')
             }
         }
     }
 
-    request.open('GET', firebaseUrl + '/festivali.json');
+    request.open('GET', firebaseUrl + '.json');
     request.send();
 };
 
-// GET by id
-
-
-// PUT
-
-
-// DELETE
-
-
-// *********************************************
-//               POMOCNE FUNCKIJE
-// *********************************************
-
-// Dodaje red u tabelu
-function appendCarRow(position, car) {
-    var carRow = document.createElement('tr');
-
-    var makeTd = document.createElement('td');
-    makeTd.innerText = car.make;
-    carRow.appendChild(makeTd);
-
-    var modelTd = document.createElement('td');
-    modelTd.innerText = car.model;
-    carRow.appendChild(modelTd);
-
-    var yearTd = document.createElement('td');
-    yearTd.innerText = car.year;
-    carRow.appendChild(yearTd);
-
-    document.getElementById(position).appendChild(carRow);
-}
-
-// Brise sve redove iz tabele
-function removeTableRows(tBody) {
-    var tBody = document.getElementById(tBody);
-    while (tBody.firstChild) {
-        tBody.removeChild(tBody.lastChild);
-    }
-}
-
-
-
-
-
-
-
-
-
-function simpleFunction () {
-    var moze = true
-    var festival = VratiPrvi();
-    while(moze){
-    if (festival != undefined)
-        {moze = false}
-    
-    }
-    console.log("prije poziva promjeni: " + festival);
-    promjeni(festival);
- }
- 
-
-
-
-
- function slike_popravi(slike){
-    for(var slika in slike){
-        console.log(slika);
-    }
- }
 
 
  function promjeni(Festival){
