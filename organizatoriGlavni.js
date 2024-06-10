@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', (event) => {
     var festivali;
     var organizatori;
 
+
+    var KliknutFestivalRoditeljVrednost = "";
+    var KliknutFestivalVrednost = "";
+    var KliknutOrganizatorVrednost = '';
+
     function InicijalizujOrganizatore() {
         var request = new XMLHttpRequest();
     
@@ -50,6 +55,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     updateOdabrani();
                     inicijalizujDugmadOrganizatori();
                     inicijalizujDugmadFestivali();
+                    initDodajOrganizatora();
+                    dugmeConfirm();
                     
 
 
@@ -113,6 +120,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var t_logo = t_logo[0];
         var button = jednaStvar.getElementsByClassName("og-odabrani")[0];
         var buttonChange = jednaStvar.querySelectorAll(".izmjeni-organizatora")[0];
+        var buttonIzbrisi = jednaStvar.querySelectorAll(".brisanje-dugme")[0];
+        var buttonDodaj = jednaStvar.querySelectorAll(".og-odabrani-dodaj")[0];
 
         buttonChange.value = poRedu;
 
@@ -153,6 +162,23 @@ document.addEventListener('DOMContentLoaded', (event) => {
         console.log(o_k_mjesto);
         console.log(o_k_stvar);
         console.log(o_k_red);
+
+        //na osnovu objekta "jednastvar" nadji njegov key iz promjenjive "organizatori"
+        var key;
+        for(var id in organizatori){
+            if (organizatori[id] == objekat){
+                var key = id;
+            }
+        }
+
+        //sada dugmetu dodaj custom-value koji je key
+        buttonChange.dataset.key = key;
+        buttonIzbrisi.dataset.key = key;
+        buttonDodaj.dataset.key = key;
+        //
+
+
+        //ovo ispod je za ucitavanje festivala
         dinamickoUcitavanje(skup_objekata_festivala.length,o_k_stvar,o_k_red,3,o_k_mjesto,updateKarticuMini,skup_objekata_festivala,0);
         
 
@@ -202,7 +228,28 @@ document.addEventListener('DOMContentLoaded', (event) => {
         console.log(festival);
 
         var izmjeni_dugme = jednaStvar.getElementsByClassName("izmjeni-festival")[0];
+        var izbrisi_dugme = jednaStvar.getElementsByClassName("brisanje-dugme")[0];
         izmjeni_dugme.value = naziv;
+
+        var festivsalKey= "";
+        var skupFestivalKey = "";
+
+        for(var id in globalniFestivali){
+            var grupa = globalniFestivali[id];
+            for(var id_festivala in grupa){
+                var festivalTrenutni = grupa[id_festivala];
+                if (festival == festivalTrenutni){
+                    festivsalKey = id_festivala;
+                    skupFestivalKey = id;
+                }
+            }
+        }
+
+        izmjeni_dugme.dataset.festivalKey = festivsalKey;
+        izmjeni_dugme.dataset.skupFestivalKey = skupFestivalKey;
+
+        izbrisi_dugme.dataset.festivalKey = festivsalKey;
+        izbrisi_dugme.dataset.skupFestivalKey = skupFestivalKey;
         
      }
 
@@ -225,11 +272,32 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 var modal1 = document.getElementById("Organizator-1");
                 console.log("DUGME KLIKNUTO");
                 dugmeInput(button.value);
+                KliknutOrganizatorVrednost = button.dataset.key;
+                console.log(KliknutOrganizatorVrednost);
             });
         });
-     }
+
+        var dodaj = document.querySelectorAll(".og-odabrani-dodaj");
+        dodaj.forEach(function(button){
+            button.addEventListener("click", function(){
+                
+                console.log("DUGME KLIKNUTO");
+                
+                KliknutOrganizatorVrednost = organizatori[button.dataset.key]["festivali"]; //namjesti u koju grupu ide
+                console.log(KliknutOrganizatorVrednost);
+                //posto se isti popup koristi za dvije raz stvari, stavicu da ovdje odredi otacfestival kao nula, a onda ce se u funkciji
+                KliknutFestivalRoditeljVrednost = organizatori[button.dataset.key]["festivali"];
+                KliknutFestivalVrednost = 0;
+                //resetuj sva polja modala na nista
+                resetFieldsFestival();
+
+            })
+        })
+
+    }
 
      function dugmeInput(organizatorRed){
+        //oR je broj ili key? mislim broj
         var organizatorObjekat = objektiOrganizatora[organizatorRed];
 
         var name = document.getElementById("recipient-name");
@@ -313,6 +381,11 @@ document.addEventListener('DOMContentLoaded', (event) => {
         
         if (display){
             confirmer.style.display = "inline";
+            //napravi fetch koji salje vrednosti polja name,logo...
+            sendOrganizationChangeFetch();
+            
+
+            
         }
 
 
@@ -322,7 +395,38 @@ document.addEventListener('DOMContentLoaded', (event) => {
         })
      }
 
+     function sendOrganizationChangeFetch(){
 
+        var naziv = document.getElementById("recipient-name").value;
+        var logo = document.getElementById("recipient-logo").value;
+        var email = document.getElementById("recipient-email").value;
+        var godinaOsnivanja = document.getElementById("recipient-date").value;
+        var adresa = document.getElementById("recipient-adress").value;
+        var kontaktTelefon = document.getElementById("recipient-phone").value;
+
+
+        fetch('http://localhost:3000/updateDataOrganizator', {
+            method: 'POST',
+            headers: {
+            'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+            KliknutOrganizatorVrednost,
+            naziv,
+            logo,
+            email,
+            godinaOsnivanja,
+            adresa,
+            kontaktTelefon
+            })
+        })
+            .then(() => {
+            console.log('Data updated successfully');
+            })
+            .catch(error => {
+            console.error('Error updating data:', error);
+            });
+     }
 
      function isOnlyNumbers(field){
         input = field.value
@@ -478,6 +582,13 @@ function inicijalizujDugmadFestivali(){
             // Ovde stavite kod koji želite da se izvrši prilikom klika
             console.log("DUGME KLIKNUTO");
             dugmeInputFestival(button.value);
+
+            KliknutFestivalVrednost = button.dataset.festivalKey;
+            KliknutFestivalRoditeljVrednost = button.dataset.skupFestivalKey;
+
+            console.log(KliknutFestivalRoditeljVrednost);
+            console.log(KliknutFestivalVrednost);
+
         });
     });
 
@@ -577,9 +688,18 @@ function inicijalizujDugmadFestivali(){
     display = fieldCheck(description,display);
     display = fieldCheck(slike,display);
 
+
+
+
+
    
     if (display){
         confirmer.style.display = "inline";
+        //mozes da imas globalnu koja cuva vrednost sa pritisnutog dugmeta
+
+        changeFestivalFetch();
+
+
     }
 
 
@@ -588,6 +708,39 @@ function inicijalizujDugmadFestivali(){
 
     })
  }
+
+function changeFestivalFetch()
+{   var url = 'http://localhost:3000/updateDataFestival';
+
+    var data = {
+        KliknutFestivalVrednost,
+        KliknutFestivalRoditeljVrednost,
+        naziv: document.getElementById("recipient-name-card").value,
+        maxOsoba: document.getElementById("recipient-people").value,
+        cena: document.getElementById("recipient-price").value,
+        prevoz: document.getElementById("recipient-transfer").value,
+        tip: document.getElementById("recipient-type").value,
+        opis: document.getElementById("recipient-description").value,
+        slike: document.getElementById("recipient-pictures").value
+    };
+
+    console.log(data);
+    console.log(JSON.stringify(data));
+    
+    fetch(url, {
+        method: 'POST', 
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        
+        body: JSON.stringify(data), 
+    })
+    .then(response => response.json())
+    .then(data => console.log('Success:', data))
+    .catch((error) => console.error('Error:', error));
+
+}
+
 function fieldCheck(field, display){
         varDisplay = true;
 
@@ -600,3 +753,74 @@ function fieldCheck(field, display){
      }
 
 })
+
+function resetFields(){
+
+    var name = document.getElementById("recipient-name");
+    var logo = document.getElementById("recipient-logo");
+    var email = document.getElementById("recipient-email");
+    var date = document.getElementById("recipient-date");
+    var adress = document.getElementById("recipient-adress");
+    var phone = document.getElementById("recipient-phone");
+
+    name.value = "";
+    email.value = "";
+    date.value = "";
+    adress.value = "";
+    phone.value = "";
+    logo.value = "";
+
+    name.classList.remove("invalid");
+    email.classList.remove("invalid");
+    date.classList.remove("invalid");
+    adress.classList.remove("invalid");
+    phone.classList.remove("invalid");
+    logo.classList.remove("invalid");
+
+    var confirmer = document.getElementById("confirmer");
+    confirmer.style.display = "none";
+}
+
+function resetFieldsFestival(){
+    
+        var name = document.getElementById("recipient-name-card");
+        var people = document.getElementById("recipient-people");
+        var price = document.getElementById("recipient-price");
+        var transfer = document.getElementById("recipient-transfer");
+        var type = document.getElementById("recipient-type");
+        var description = document.getElementById("recipient-description");
+        var slike = document.getElementById("recipient-pictures");
+    
+        name.value = "";
+        people.value = "";
+        price.value = "";
+        transfer.value = "";
+        type.value = "";
+        description.value = "";
+        slike.value = "";
+    
+        name.classList.remove("invalid");
+        people.classList.remove("invalid");
+        price.classList.remove("invalid");
+        type.classList.remove("invalid");
+        description.classList.remove("invalid");
+        transfer.classList.remove("invalid");
+        slike.classList.remove("invalid");
+    
+        var confirmer = document.getElementById("confirmer-kartica");
+        confirmer.style.display = "none";
+}
+
+function initDodajOrganizatora(){
+    var dodajOrganizatora = document.getElementsByClassName("dodaj-organizatora")[0];
+    console.log(dodajOrganizatora);
+
+    dodajOrganizatora.addEventListener("click", function(){
+        resetFields();
+        var confirmer = document.getElementById("confirmer");
+        confirmer.style.display = "none";
+
+        KliknutOrganizatorVrednost = 0;
+
+    })
+}

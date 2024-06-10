@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
     var korisniciSifre = [];
     var korisnici;
 
+    var KliknutKorisnikVrednost = 0;
+
     function inicjalizujKorisnike() {
         var request = new XMLHttpRequest();
     
@@ -119,6 +121,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
         tds[7].innerText = korisnik["adresa"];
         tds[8].innerText = korisnik["telefon"];
         tds[9].innerText = korisnik["zanimanje"];
+
+        var td_button_brisanje = tds[10];
+        var button_brisanje = td_button_brisanje.querySelector("button");
+        button_brisanje.setAttribute("value", korisniciSifre[poRedu]);
      }
 
 
@@ -133,8 +139,74 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 var modal1 = document.getElementById("Modal1");
                 console.log("DUGME KLIKNUTO");
                 dugmeInput(button.value);
+                KliknutKorisnikVrednost = button.value;
+                console.log(KliknutKorisnikVrednost);
             });
         });
+
+
+        var brisanje = document.querySelectorAll(".korisnici-brisanje-dugmeta");
+        brisanje.forEach(function(button) {
+            // Dodaj event listener za klik
+            button.addEventListener("click", function() {
+                // Ovde stavite kod koji želite da se izvrši prilikom klika
+                console.log("DUGME BRISANJE KLIKNUTO");
+                console.log(button.value);
+                KliknutKorisnikVrednost = button.value;
+                
+            });
+        });
+
+        var dodavanjeDugme = document.querySelectorAll(".korisnik-dodaj-dugme")[0];
+        dodavanjeDugme.addEventListener("click", function(){
+            KliknutKorisnikVrednost = 0;
+            resetFields();
+            //nicely reset the popup fields and everything
+
+
+
+        })
+
+        
+
+     }
+
+     function resetFields(){
+        var username = document.getElementById("recipient-username");
+        var password = document.getElementById("recipient-password");
+        var name = document.getElementById("recipient-name");
+        var surname = document.getElementById("recipient-surname");
+        var email = document.getElementById("recipient-email");
+        var date = document.getElementById("recipient-date");
+        var adress = document.getElementById("recipient-adress");
+        var phone = document.getElementById("recipient-phone");
+        var profession = document.getElementById("recipient-profession");
+
+        username.value = "";
+        name.value = "";
+        surname.value = "";
+        password.value = "";
+        email.value = "";
+        date.value = "";
+        adress.value = "";
+        phone.value = "";
+        profession.value = "";
+
+        var confirmer = document.getElementById("confirmer");
+        confirmer.style.display = "none";
+
+
+
+
+        username.classList.remove("invalid");
+        password.classList.remove("invalid");
+        name.classList.remove("invalid");
+        surname.classList.remove("invalid");
+        email.classList.remove("invalid");
+        date.classList.remove("invalid");
+        adress.classList.remove("invalid");
+        phone.classList.remove("invalid");
+        profession.classList.remove("invalid");
      }
 
      function dugmeInput(korisnik_id){
@@ -227,6 +299,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         console.log(invalids);
         if (invalids.length == 0){
             confirmer.style.display = "inline";
+            fetchNapraviKorisnika();
         }
 
 
@@ -234,6 +307,50 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 
         })
+     }
+
+     function fetchNapraviKorisnika(){
+        var username = document.getElementById("recipient-username");
+        var password = document.getElementById("recipient-password");
+        var name = document.getElementById("recipient-name");
+        var surname = document.getElementById("recipient-surname");
+        var email = document.getElementById("recipient-email");
+        var date = document.getElementById("recipient-date");
+        var adress = document.getElementById("recipient-adress");
+        var phone = document.getElementById("recipient-phone");
+        var profession = document.getElementById("recipient-profession");
+
+        var korisnik = {
+            KliknutKorisnikVrednost,
+            korisnickoIme: username.value,
+            lozinka: password.value,
+            ime: name.value,
+            prezime: surname.value,
+            email: email.value,
+            datumRodjenja: date.value,
+            adresa: adress.value,
+            telefon: phone.value,
+            zanimanje: profession.value
+        }
+
+        fetch("http://localhost:3000/updateDataKorisnik", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(korisnik)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('New user created:', data);
+        })
+        .catch(error => {
+            console.error('Error creating new user:', error);
+        });
+
+
+
+        return korisnik;
      }
 
      function isOnlyNumbers(field){
@@ -340,5 +457,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         return varDisplay;
 
      }
+
+
 
 })

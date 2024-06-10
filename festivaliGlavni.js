@@ -111,10 +111,12 @@ document.addEventListener('DOMContentLoaded', (event) => {
         var cardOpis = kartica.querySelector(".pgOpis");
         var cardimg = kartica.querySelector("img");
         var cardbtn = kartica.querySelector(".btn");
+        var cardquiet = kartica.querySelector(".tip-natpis-mali");
 
         cardTitl.innerText = trenutniFestival["naziv"];
         cardOpis.innerText = trenutniFestival["opis"];
         cardimg.src = trenutniFestival["slike"][0];
+        cardquiet.innerText = trenutniFestival["tip"];
         cardbtn.setAttribute("data-value", festivaliOznake[poRedu]);
         console.log("OVO JE FESTIVAL OZNAKA:" + festivaliOznake[poRedu]);
         

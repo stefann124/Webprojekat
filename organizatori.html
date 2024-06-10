@@ -16,7 +16,152 @@
             <link rel="stylesheet" href="./organizatori.css">
             <script  src = "./organizatoriGlavni.js"></script>
             <link rel="stylesheet" href="./toHide.css">
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script>
             
+
+
+            <script>
+                
+              window.onload = function() {
+  document.getElementById('searchForm').addEventListener('submit', function(event) {
+      var ISDOUBLE = false;
+      // Prevent the form from submitting normally
+      event.preventDefault();
+
+      // Get the search query
+      var searchQuery = document.getElementById('searchInput').value;
+
+      // Unmark existing marks
+      var instance = new Mark(document.querySelector("body"));
+      instance.unmark();
+
+      // Keep track of the .pgKartica divs that have already been cloned
+      var clonedDivs = new Set();
+
+      // Check if the search query starts with 'n:'
+      if (searchQuery.startsWith('n:')) {
+          // Remove 'n:' from the start of the search query
+          searchQuery = searchQuery.slice(2);
+
+          // Unmark existing marks in elements with the class "card-title"
+          var instanceCardTitle = new Mark(document.querySelectorAll(".t-naziv"));
+          instanceCardTitle.unmark();
+
+          // Mark the new search query in elements with the class "card-title"
+          instanceCardTitle.mark(searchQuery, {
+              element: 'mark',
+              className: 'highlight',
+              separateWordSearch: false,
+              accuracy: {
+                  value: 'exactly',
+                  limiters: [',', '.', ' ']
+              }
+          });
+      } 
+      // Check if the search query starts with 't:'
+      else if (searchQuery.startsWith('t:')) {
+          // Remove 't:' from the start of the search query
+          searchQuery = searchQuery.slice(2);
+
+          // Unmark existing marks in elements with the class "tip-natpis-mali"
+          var instanceTipNatpisMali = new Mark(document.querySelectorAll(".t-godina-osnivanja"));
+          instanceTipNatpisMali.unmark();
+
+          // Mark the new search query in elements with the class "tip-natpis-mali"
+          instanceTipNatpisMali.mark(searchQuery, {
+              element: 'mark',
+              className: 'highlight',
+              separateWordSearch: false,
+              accuracy: {
+                  value: 'exactly',
+                  limiters: [',', '.', ' ']
+              }
+          });
+      } 
+      // Check if the search query starts with 'nt:'
+      else if (searchQuery.startsWith('nt:')) {
+          ISDOUBLE = true;
+          // Remove 'nt:' from the start of the search query
+          searchQuery = searchQuery.slice(3);
+
+          // Split the search query into two inputs
+          var inputs = searchQuery.split(',');
+
+          // Unmark existing marks in elements with the class "card-title"
+          var instanceCardTitle = new Mark(document.querySelectorAll(".t-naziv"));
+          instanceCardTitle.unmark();
+
+          // Mark the first input in elements with the class "card-title"
+          instanceCardTitle.mark(inputs[0], {
+              element: 'mark',
+              className: 'highlight',
+              separateWordSearch: false,
+              accuracy: {
+                  value: 'exactly',
+                  limiters: [',', '.', ' ']
+              }
+          });
+
+          // Unmark existing marks in elements with the class "tip-natpis-mali"
+          var instanceTipNatpisMali = new Mark(document.querySelectorAll(".t-godina-osnivanja"));
+          instanceTipNatpisMali.unmark();
+
+          // Mark the second input in elements with the class "tip-natpis-mali"
+          instanceTipNatpisMali.mark(inputs[1], {
+              element: 'mark',
+              className: 'highlight',
+              separateWordSearch: false,
+              accuracy: {
+                  value: 'exactly',
+                  limiters: [',', '.', ' ']
+              }
+          });
+      } else {
+          // Mark the new search query in the whole document
+          instance.mark(searchQuery);
+      }
+
+      // Display the search results
+      var searchResults = document.getElementById('searchResults');
+      searchResults.innerHTML = ''; // Clear previous search results
+
+      // Iterate over each marked element
+      var marks = document.querySelectorAll('mark');
+      marks.forEach(function(mark) {
+          // Find the parent .pgKartica div of the marked element
+          var parentDiv = mark.closest('.Ostvar');
+
+          if (parentDiv && !clonedDivs.has(parentDiv)) {
+              // Check if the parent div contains both inputs
+              if (ISDOUBLE && (!parentDiv.querySelector(".t-naziv mark") || !parentDiv.querySelector(".t-godina-osnivanja mark"))) {
+                  console.log("Parent div does not contain both inputs");
+                  //instance.unmark({element: parentDiv});
+                  var marked = new Mark(parentDiv);
+                  marked.unmark();
+                  return;
+              } else {
+                  console.log("Parent div contains both inputs");}
+
+              // Clone the parent div and add it to the search results div
+              var clone = parentDiv.cloneNode(true);
+              searchResults.appendChild(clone);
+
+              // Add the parent div to the set of cloned divs
+              clonedDivs.add(parentDiv);
+          }
+      });
+  });
+};
+          </script>
+
+<style>
+  mark {
+      background-color: orange;
+  }
+  </style>
+
+
+
             <Script src = "login.js"></Script>
 
 
@@ -39,10 +184,10 @@
                                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                                         
                                     </ul>
-                                    <form class="d-flex">
-                                        <input class="form-control me-2" type="search" placeholder="Pretraga" aria-label="Search">
-                                        <button class="btn btn-outline-primary" type="submit">Pretrazi</button>
-                                    </form>
+                                    <form id="searchForm" class="d-flex">
+                                      <input id="searchInput" class="form-control me-2" type="search" placeholder="Pretraga" aria-label="Search">
+                                      <button class="btn btn-outline-primary" type="submit">Pretrazi</button>
+                                  </form>
 
                                     <form class="d-flex">
                                         
@@ -60,10 +205,20 @@
                 </div>
             </div>
 
+            <div class = "row" id="searchResults"></div>
+            <div class="row d-flex justify-content-center align-items-center mt-3">
+              <div class="col-md-12 d-flex justify-content-center align-items-center">
+                  <button type="button" class="text-center btn btn-primary dodaj-organizatora" data-bs-toggle="modal" data-bs-target="#Organizator-1">Dodaj organizatora</button>
+              </div>
+          </div>
 
           <div class = "Hidden">
             <div class = "row Ored">
             </div>
+              
+          
+
+
 
             <div class="col-xl-4 col-lg-6 col-md-12  o-k-kartica">
               <div class="card my-3"  style="width: 26rem; background-color: #FFFBDA;">
@@ -77,7 +232,7 @@
                       </p>
                       <p class="card-text"><small class="text-muted">Grad, Drzava</small></p>
                       <button type="button" class="btn btn-outline-primary izmjeni-festival" data-bs-toggle="modal" data-bs-target="#Modal-F">Izmjeni informacije o organizatoru</button>
-                      <button class="btn btn-outline-primary tabla brisanje-dugme o-k-kartica-izbrisi" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi</button>
+                      <button class="btn btn-outline-primary tabla brisanje-dugme o-k-kartica-izbrisi  festival-brisanje-dugme" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi</button>
                   </div>
               </div>
           </div>
@@ -210,8 +365,9 @@
                         </div>
                         <div class = "text-center">
                         <button type="button" class="btn btn-outline-primary izmjeni-organizatora" data-bs-toggle="modal" data-bs-target="#Organizator-1">Izmjeni informacije o organizatoru</button>
-                        <button type="button" class="btn btn-outline-primary og-odabrani" value = "">Detaljnije o organizatoru</button> 
-                        <button class="btn btn-outline-primary tabla brisanje-dugme" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "">Izbrisi organizatora</button>
+                        <button type="button" class="btn btn-outline-primary og-odabrani" value = "" data-key = "">Detaljnije o organizatoru</button> 
+                        <button type = "button" class="btn btn-outline-primary tabla brisanje-dugme organizatori-brisanje-dugme" data-bs-toggle="modal" data-bs-target="#deleteModal" type="submit" value = "" data-key = "">Izbrisi organizatora</button>
+                        <button type="button" class="btn btn-outline-primary og-odabrani-dodaj" value = "" data-key = "" data-bs-toggle="modal"  data-bs-target="#Modal-F">Dodaj festival</button> 
                         
                         </div>
                         <div class = "row o-k-mjesto">

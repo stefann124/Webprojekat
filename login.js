@@ -3,6 +3,11 @@ document.addEventListener('DOMContentLoaded', (event) => {
     var loginModul
     var registerModul
     var deleteModul
+    var KliknutOrganizatorVrednost = 0;
+    var KliknutFestivalRoditeljVrednost = 0;
+    var KliknutFestivalVrednost = 0;
+    var KliknutKorisnikVrednost = 0;
+    var type = "";
 
 
     function inicjalizujLogin() {
@@ -30,6 +35,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     inicijalizujDugmeLogin();
                     inicijalizujDugmeRegister();
                     inicijalizujDugmadBrisanje();
+                    initSpecijalnoDugme();
 
 
                      
@@ -59,7 +65,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
             var confirmer = document.getElementById("confirmer-login-modul");
             confirmer.style.display = "none";
 
-            var emailLogin = document.getElementById("login-email");
+            var emailLogin = document.getElementById("login-username");
                 var passwordLogin = document.getElementById("login-password");
 
                 emailLogin.value = "";
@@ -68,7 +74,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 emailLogin.classList.remove("invalid");
                 passwordLogin.classList.remove("invalid");
 
-                emailLogin.placeholder = "Ukucajte email";
+                emailLogin.placeholder = "Ukucajte username";
                 passwordLogin.placeholder = "ukucajte sifru";
         })
 
@@ -83,13 +89,13 @@ document.addEventListener('DOMContentLoaded', (event) => {
             izmjeni.addEventListener("click", function() {
                 console.log("RADI JOOOO");
                 // Ovde stavite kod koji želite da se izvrši prilikom klika
-                var emailLogin = document.getElementById("login-email");
+                var emailLogin = document.getElementById("login-username");
                 var passwordLogin = document.getElementById("login-password");
                 var confirmer = document.getElementById("confirmer-login-modul");
 
                 confirmer.style.display = "none";
 
-                checkEmail(emailLogin);
+                checkNotEmpty(emailLogin);
                 checkNotEmpty(passwordLogin);
 
                 varDisplay = true;
@@ -106,6 +112,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
                 if (varDisplay){
                     confirmer.style.display = "inline";
+                    loginFetch();
                 }
 
 
@@ -175,7 +182,30 @@ function inicijalizujDugmeRegister(){
 
 
 
-        var izmjeni = document.querySelector("#register-confirmer");
+        
+
+           
+    })
+
+
+   
+
+}
+
+
+function initSpecijalnoDugme(){
+
+    var username = document.getElementById("register-username");
+        var password = document.getElementById("register-password");
+        var name = document.getElementById("register-name");
+        var surname = document.getElementById("register-surname");
+        var email = document.getElementById("register-email");
+        var date = document.getElementById("register-date");
+        var adress = document.getElementById("register-adress");
+        var phone = document.getElementById("register-phone");
+        var profession = document.getElementById("register-profession");
+
+    var izmjeni = document.querySelector("#register-confirmer");
         console.log("EVO GA SPECIJALNO DUGME IZMJENI:");
         console.log(izmjeni);
             // Dodaj event listener za klik
@@ -238,24 +268,106 @@ function inicijalizujDugmeRegister(){
 
                 if (varDisplay){
                     confirmer.style.display = "inline";
+
+                    // ovdje ce da se napravi fetch inace
+                    console.log("AKTIVIRAN JE SADA FETCH REGISTER");
+                    //aktiviraju se dva fetcha??????STA SE DESAVA
+                    fetchRegister();
+                    //console.log("AKTIVIRAN JE SADA FETCH REGISTER");
+
                 }
 
 
             });
-
-           
-    })
-
 }
 
 
+function fetchRegister(){
+
+    var korisnickoIme = document.getElementById("register-username").value;
+    var sifra = document.getElementById("register-password").value;
+    var ime = document.getElementById("register-name").value;
+    var prezime = document.getElementById("register-surname").value;
+    var email = document.getElementById("register-email").value;
+    var datum = document.getElementById("register-date").value;
+    var adresa = document.getElementById("register-adress").value;
+    var telefon = document.getElementById("register-phone").value;
+    var profesija = document.getElementById("register-profession").value;
+
+
+    var body = {
+        KliknutKorisnikVrednost:0,
+        korisnickoIme: korisnickoIme,
+        lozinka: sifra,
+        ime: ime,
+        prezime: prezime,
+        email: email,
+        datumRodjenja: datum,
+        adresa: adresa,
+        telefon: telefon,
+        zanimanje: profesija
+    };
+
+
+fetch('http://localhost:3000/updateDataKorisnik', {
+    method: 'POST',
+    headers: {
+    'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+})
+    .then((response) => {
+        //give me response body
+        if(response.status == 500){
+            alert("Username je vec zauzet!");
+            return;
+        }
 
 
 
+    console.log('Data updated successfully');
+    alert("Uspjesno ste se registrovali!");
+    })
+    .catch(error => {
+    console.error('Error updating data:', error);
+    if(error.message == "Error:Username is already taken!"){
+        alert("Username je vec zauzet!");}
+    });
+}
 
 
+function loginFetch(){
+    var username = document.getElementById("login-username").value;
+    var password = document.getElementById("login-password").value;
 
+    var body = {
+        username: username,
+        password: password
+    };
 
+    fetch('http://localhost:3000/login', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+    })
+        .then((response) => {
+            //give me response body
+            if(response.status == 500){
+                alert("Pogresan username ili password!");
+                return;
+            }
+    
+        console.log('Data updated successfully');
+        alert("Uspjesno ste se ulogovali!");
+        })
+        .catch(error => {
+        console.error('Error updating data:', error);
+        if(error.message == "Netacno korisnicko ime ili lozinka!"){
+            alert("Pogresan username ili password!");}
+        });
+}
 
 
 
@@ -378,14 +490,135 @@ function inicijalizujDugmadBrisanje(){
         });
     });
 
+
+    inicijalizujBrisanjeOrganizatora();
+    inicijalizujBrisanjeFestivala();
+    inicijalizujBrisanjeKorisnika();
+
     var confirmButton = document.getElementById("delete-confirmer");
     confirmButton.addEventListener("click", function(){
+        //ovdje ce da se napravi fetch inace
         console.log("radi");
         confirmer.style.display = "inline";
-    })
+
+        if(type == "organizator"){
+        fetchBrisanjeOrganizatora(); //
+    }
+    else if(type == "festival"){
+        console.log("ODE FESTIVAL");
+        fetchBrisanjeFestivala();
+    }else if(type == "korisnik"){
+        fetchBrisanjeKorisnika();
+    }
+})
+
+
+    
 
  }
+ 
 
+function inicijalizujBrisanjeOrganizatora(){
+
+    var deleteButtons = document.querySelectorAll(".organizatori-brisanje-dugme");
+    deleteButtons.forEach(function(button){
+        button.addEventListener("click", function(){
+            
+            KliknutOrganizatorVrednost = button.getAttribute("data-key");
+            console.log(KliknutOrganizatorVrednost);
+            type = "organizator";
+
+        })
+    })
+
+}
+
+
+function inicijalizujBrisanjeFestivala(){
+
+    var deleteButtons = document.querySelectorAll(".festival-brisanje-dugme");
+    deleteButtons.forEach(function(button){
+        button.addEventListener("click", function(){
+            button.getAttribute("data-skup-Festival-Key");
+            KliknutFestivalRoditeljVrednost = button.getAttribute("data-skup-Festival-Key");
+            KliknutFestivalVrednost = button.getAttribute("data-festival-Key");
+            console.log(KliknutFestivalRoditeljVrednost);
+            console.log(KliknutFestivalVrednost);
+            type = "festival";
+
+        })
+    })
+
+}
+
+function inicijalizujBrisanjeKorisnika(){
+    
+        var deleteButtons = document.querySelectorAll(".korisnici-brisanje-dugmeta");
+        deleteButtons.forEach(function(button){
+            button.addEventListener("click", function(){
+                KliknutKorisnikVrednost = button.getAttribute("value");
+                console.log(KliknutKorisnikVrednost);
+                type = "korisnik";
+    
+            })
+        })
+    
+    
+}
+
+function fetchBrisanjeKorisnika(){
+    fetch('http://localhost:3000/deleteDataKorisnik', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({KliknutKorisnikVrednost})
+    })
+        .then(() => {
+        console.log('Data updated successfully');
+        })
+        .catch(error => {
+        console.error('Error updating data:', error);
+        });
+
+
+}
+
+function fetchBrisanjeFestivala(){
+
+    fetch('http://localhost:3000/deleteDataFestival', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({KliknutFestivalRoditeljVrednost, KliknutFestivalVrednost})
+    })
+        .then(() => {
+        console.log('Data updated successfully');
+        })
+        .catch(error => {
+        console.error('Error updating data:', error);
+        });
+
+
+}
+
+function fetchBrisanjeOrganizatora(){
+    fetch('http://localhost:3000/deleteDataOrganizator', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({KliknutOrganizatorVrednost})
+    })
+        .then(() => {
+        console.log('Data updated successfully');
+        })
+        .catch(error => {
+        console.error('Error updating data:', error);
+        });
+
+}
 
 }
 
